@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Relationship Audit",
+  "version": "0.1.0",
+  "description": "Scan the followers and following lists from your logged-in Instagram web session and compare them locally.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://instagram.com/*",
+    "https://www.instagram.com/*"
+  ],
+  "action": {
+    "default_title": "Instagram Relationship Audit"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://instagram.com/*",
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
